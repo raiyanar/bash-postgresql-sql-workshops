@@ -1,0 +1,50 @@
+\l
+\d periodic_table;
+\c periodic_table;
+\l
+ls
+\d
+\d elements;
+\d properties;
+ALTER TABLE properties RENAME weight TO atomic_mass;
+ALTER TABLE properties RENAME COLUMN weight TO atomic_mass;
+ALTER TABLE properties RENAME COLUMN melting_point TO melting_point_celsius;
+ALTER TABLE properties RENAME COLUMN boiling_point TO boiling_point_celsius;
+ALTER TABLE properties SET boiling_point_celsius NOT NULL;
+ALTER TABLE properties ALTER COLUMN boiling_point_celsius SET NOT NULL;
+ALTER TABLE properties ALTER COLUMN melting_point_celsius SET NOT NULL;
+ALTER TABLE elements ALTER COLUMN symbol SET UNIQUE;
+ALTER TABLE elements ADD UNIQUE(symbol);
+ALTER TABLE elements ADD UNIQUE(name);
+ALTER TABLE elements ALTER COLUMN symbol SET NOT NULL;
+ALTER TABLE elements ALTER COLUMN name SET NOT NULL;
+ALTER TABLE properties SET FOREIGN KEY(atomic_number) REFERENCES elements(atomic_number);
+ALTER TABLE properties ADD FOREIGN KEY(atomic_number) REFERENCES elements(atomic_number);
+CREATE TABLE types();
+ALTER TABLE types ADD COLUMN type_id SERIAL PRIMARY KEY;
+ALTER TABLE types ADD COLUMN type VARCHAR NOT NULL FOREIGN KEY REFERENCES properties(type);
+ALTER TABLE types ADD COLUMN type VARCHAR NOT NULL;
+SELECT * FROM properties;
+SELECT * FROM elements;
+INSERT INTO types(type) SELECT DISTINCT type FROM properties;
+ALTER TABLE properties ADD COLUMN type_id INT NOT NULL REFERENCES types(type_id);
+SELECT * FROM types;
+ALTER TABLE properties ADD COLUMN type_id INT REFERENCES types(type_id);
+SELECT * FROM properties;
+UPDATE properties SET type_id = types.type_id FROM types WHERE properties.type = types.type;
+ALTER TABLE properties ALTER COLUMN type_id SET NOT NULL;
+SELECT * FROM properties;
+UPDATE elements SET symbol = UPPER(LEFT(symbol, 1)) || SUBSTRING(symbol, 2);
+ALTER TABLE properties ALTER COLUMN atomic_mass TYPE DECIMAL;
+UPDATE properties SET atomic_mass = atomic_mass::REAL;
+INSERT INTO elements(atomic_number, symbol, name) VALUES (9, 'F', 'Fluorine'), (10, 'Ne', 'Neon');
+INSERT INTO properties(atomic_number, type_id, atomic_mass, melting_point_celsius, boiling_point_celsius) VALUES (9, 3, 18.998, -220, -188.1), (10, 3, 20.18, -248.6, -246.1);
+mkdir periodic_table
+cd periodic_table
+\d
+DELETE FROM properties WHERE atomic_number = 1000;
+DELETE FROM elements WHERE atomic_number = 1000;
+DELETE FROM properties WHERE atomic_number = 1000;
+DELETE FROM elements WHERE atomic_number = 1000;
+ALTER TABLE properties DROP COLUMN type;
+\s sql_commands.txt

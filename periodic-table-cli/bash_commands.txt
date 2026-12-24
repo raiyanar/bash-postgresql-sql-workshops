@@ -1,0 +1,31 @@
+    1  mkdir periodic_table
+    2  cd periodic_table
+    3  git init
+    4  git branch
+    5  git status
+    6  git branch main
+    7  touch element.sh
+    8  git add element.sh
+    9  git commit -m "Initial commit"
+   10  git branch
+   11  git brach main
+   12  git branch -M main
+   13  git branch
+   14  chmod +x element.sh
+   15  git add .
+   16  git commit -m "feat: add argument check"
+   17  git log --oneline
+   18  git add .
+   19  git commit -m "feat: add PSQL variable to connect database"
+   20  git log --oneline
+   21  branch
+   22  git branch
+   23  git status
+   24  git add .
+   25  git commit -m "feat: add argument query logic"
+   26  git log
+   27  git log --oneline
+   28  git add .
+   29  git commit -m "feat: add query response as per argument"
+   30  pg_dump -cC --inserts -U freecodecamp periodic_table > periodic_table.sql
+   31  history > bash_commands.txt
